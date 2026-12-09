@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { AGENCY } from '../data/agency';
 import { RESTAURANT_INFO } from '../data/restaurant';
 
 export const Footer: React.FC = () => {
@@ -26,7 +27,7 @@ export const Footer: React.FC = () => {
         </div>
       </div>
       <p className="max-w-6xl mx-auto mt-6 pt-4 border-t border-white/20 text-center text-xs text-amber-100">
-        Designed &amp; developed by <span className="font-bold text-marigold">NKtech</span>
+        Designed &amp; developed by <span className="font-bold text-marigold">{AGENCY.name}</span>
         {' · '}
         <Link
           to="/for-owners"

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { AGENCY } from '../data/agency';
 
-const KEY = 'nktech-demo-ribbon-hidden';
+const KEY = 'agency-demo-ribbon-hidden';
 
 export const DemoRibbon: React.FC = () => {
   const [hidden, setHidden] = useState(() => sessionStorage.getItem(KEY) === '1');
@@ -12,7 +13,7 @@ export const DemoRibbon: React.FC = () => {
     <div className="bg-dhaba-ink text-amber-50 text-xs sm:text-sm">
       <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center gap-3">
         <p className="text-center">
-          Yeh <b className="text-marigold">NKtech</b> ki demo website hai.{' '}
+          Yeh <b className="text-marigold">{AGENCY.name}</b> ki demo website hai.{' '}
           <Link
             to="/for-owners"
             className="inline-flex items-center gap-1 font-bold underline underline-offset-2 hover:text-marigold focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold rounded"

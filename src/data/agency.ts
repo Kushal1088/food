@@ -1,7 +1,7 @@
-// NKtech (agency) details: yahan apni details badlo.
+// Agency (aapki company) details: yahan apni details badlo.
 // Yeh sirf /for-owners page aur demo ribbon mein use hota hai.
 
-export interface NKtechPackage {
+export interface AgencyPackage {
   name: string;
   setupPrice: number;
   monthlyPrice: number;
@@ -10,16 +10,16 @@ export interface NKtechPackage {
   highlighted?: boolean;
 }
 
-export const NKTECH = {
-  name: 'NKtech',
+export const AGENCY = {
+  name: 'Pandey',
   tagline: 'Restaurants ke liye apni website, apne orders',
   // 91 + 10-digit number, bina + ya space ke
   whatsappNumber: '919005011088',
   phone: '+91 9005011088',
-  instagram: '', // e.g. 'https://instagram.com/nktech'
-  email: '', // e.g. 'hello@nktech.in'
+  instagram: '', // e.g. 'https://instagram.com/yourpage'
+  email: '', // e.g. 'hello@yourdomain.in'
   whatsappMessage:
-    'Namaste NKtech! Maine aapki demo website dekhi. Mujhe apne restaurant ke liye aisi website chahiye.',
+    'Namaste! Maine aapki demo website dekhi. Mujhe apne restaurant ke liye aisi website chahiye.',
   packages: [
     {
       name: 'Basic',
@@ -63,9 +63,9 @@ export const NKTECH = {
         'Monthly sales report',
       ],
     },
-  ] satisfies NKtechPackage[],
+  ] satisfies AgencyPackage[],
 };
 
-export function getNKtechWhatsAppUrl(text: string = NKTECH.whatsappMessage): string {
-  return `https://wa.me/${NKTECH.whatsappNumber}?text=${encodeURIComponent(text)}`;
+export function getAgencyWhatsAppUrl(text: string = AGENCY.whatsappMessage): string {
+  return `https://wa.me/${AGENCY.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

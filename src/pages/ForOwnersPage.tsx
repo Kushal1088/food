@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { NKTECH, getNKtechWhatsAppUrl } from '../data/nktech';
+import { AGENCY, getAgencyWhatsAppUrl } from '../data/agency';
 import { RESTAURANT_INFO } from '../data/restaurant';
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
@@ -168,8 +168,8 @@ const SavingsCalculator: React.FC = () => {
           </span>
         </div>
         <a
-          href={getNKtechWhatsAppUrl(
-            `Namaste NKtech! Calculator ke hisaab se main har mahine ${inr(savedMonthly)} bacha sakta hoon. Mujhe apne restaurant ki website chahiye.`
+          href={getAgencyWhatsAppUrl(
+            `Namaste! Calculator ke hisaab se main har mahine ${inr(savedMonthly)} bacha sakta hoon. Mujhe apne restaurant ki website chahiye.`
           )}
           target="_blank"
           rel="noopener noreferrer"
@@ -319,14 +319,14 @@ const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
 const ForOwnersPage: React.FC = () => {
   useEffect(() => {
     const prev = document.title;
-    document.title = `${NKTECH.name}: Restaurant ki apni website, 0% commission`;
+    document.title = `${AGENCY.name}: Restaurant ki apni website, 0% commission`;
     window.scrollTo(0, 0);
     return () => {
       document.title = prev;
     };
   }, []);
 
-  const waUrl = getNKtechWhatsAppUrl();
+  const waUrl = getAgencyWhatsAppUrl();
 
   return (
     <div className="min-h-screen bg-dhaba-bg text-dhaba-ink">
@@ -342,7 +342,7 @@ const ForOwnersPage: React.FC = () => {
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <span className="font-heading font-extrabold text-xl tracking-tight">
-              NK<span className="text-marigold">tech</span>
+              <span className="text-marigold">{AGENCY.name}</span>
             </span>
           </div>
           <a
@@ -510,7 +510,7 @@ const ForOwnersPage: React.FC = () => {
           <p className="mt-3 text-dhaba-muted text-lg">Ek baar setup, phir chhoti si monthly fee mein sab kuch hum sambhalenge.</p>
         </motion.div>
         <div className="grid md:grid-cols-3 gap-6 items-stretch">
-          {NKTECH.packages.map((p, i) => (
+          {AGENCY.packages.map((p, i) => (
             <motion.div
               key={p.name}
               {...fadeUp}
@@ -541,7 +541,7 @@ const ForOwnersPage: React.FC = () => {
                 ))}
               </ul>
               <a
-                href={getNKtechWhatsAppUrl(`Namaste NKtech! Mujhe ${p.name} package ke baare mein jaanna hai.`)}
+                href={getAgencyWhatsAppUrl(`Namaste! Mujhe ${p.name} package ke baare mein jaanna hai.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-7 min-h-[50px] px-5 flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 ${
@@ -587,7 +587,7 @@ const ForOwnersPage: React.FC = () => {
               <MessageCircle className="w-5 h-5" /> WhatsApp pe baat karein
             </a>
             <a
-              href={`tel:${NKTECH.phone.replace(/\s/g, '')}`}
+              href={`tel:${AGENCY.phone.replace(/\s/g, '')}`}
               className="min-h-[54px] px-7 rounded-xl border-2 border-white/40 hover:bg-white/10 font-heading font-bold text-lg flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
             >
               <Phone className="w-5 h-5" /> Call karein
@@ -599,21 +599,21 @@ const ForOwnersPage: React.FC = () => {
       <footer className="bg-dhaba-ink text-amber-100 text-sm">
         <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
           <span className="font-heading font-extrabold text-lg text-white">
-            NK<span className="text-marigold">tech</span>
-            <span className="ml-2 font-body font-normal text-sm text-amber-100">{NKTECH.tagline}</span>
+            <span className="text-marigold">{AGENCY.name}</span>
+            <span className="ml-2 font-body font-normal text-sm text-amber-100">{AGENCY.tagline}</span>
           </span>
           <div className="flex items-center gap-4">
-            {NKTECH.instagram && (
-              <a href={NKTECH.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-marigold">
+            {AGENCY.instagram && (
+              <a href={AGENCY.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-marigold">
                 Instagram
               </a>
             )}
-            {NKTECH.email && (
-              <a href={`mailto:${NKTECH.email}`} className="hover:text-marigold">
-                {NKTECH.email}
+            {AGENCY.email && (
+              <a href={`mailto:${AGENCY.email}`} className="hover:text-marigold">
+                {AGENCY.email}
               </a>
             )}
-            <span>{NKTECH.phone}</span>
+            <span>{AGENCY.phone}</span>
           </div>
         </div>
       </footer>
