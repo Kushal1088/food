@@ -21,10 +21,13 @@ export const Footer: React.FC = () => {
             to="/menu"
             className="underline hover:text-marigold font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold rounded"
           >
-            QR Table Menu (/menu)
+            QR Table Menu
           </Link>
         </div>
       </div>
+      <p className="max-w-6xl mx-auto mt-6 pt-4 border-t border-white/20 text-center text-xs text-amber-100">
+        Designed &amp; developed by <span className="font-bold text-marigold">NKtech</span>
+      </p>
     </footer>
   );
 };
