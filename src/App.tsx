@@ -1,11 +1,24 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { CartDrawer } from './components/CartDrawer';
 import { FloatingActions } from './components/FloatingActions';
 import { CartProvider } from './context/CartContext';
 import { HomePage } from './pages/HomePage';
 
 const MenuPage = lazy(() => import('./pages/MenuPage'));
+const ForOwnersPage = lazy(() => import('./pages/ForOwnersPage'));
+
+// Restaurant cart/WhatsApp buttons sirf restaurant pages pe dikhne chahiye
+function RestaurantOverlays() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/for-owners')) return null;
+  return (
+    <>
+      <CartDrawer />
+      <FloatingActions />
+    </>
+  );
+}
 
 export function App() {
   return (
@@ -21,10 +34,10 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/menu" element={<MenuPage />} />
+            <Route path="/for-owners" element={<ForOwnersPage />} />
           </Routes>
         </Suspense>
-        <CartDrawer />
-        <FloatingActions />
+        <RestaurantOverlays />
       </BrowserRouter>
     </CartProvider>
   );

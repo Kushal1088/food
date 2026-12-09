@@ -1,4 +1,5 @@
 import React from 'react';
+import { DemoRibbon } from '../components/DemoRibbon';
 import { SectionDivider } from '../components/SectionDivider';
 import { Bestsellers } from '../sections/Bestsellers';
 import { Footer } from '../sections/Footer';
@@ -13,6 +14,7 @@ import { StorySection } from '../sections/StorySection';
 export const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <DemoRibbon />
       <Header />
       <main className="flex-1">
         <Hero />

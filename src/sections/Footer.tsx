@@ -27,6 +27,13 @@ export const Footer: React.FC = () => {
       </div>
       <p className="max-w-6xl mx-auto mt-6 pt-4 border-t border-white/20 text-center text-xs text-amber-100">
         Designed &amp; developed by <span className="font-bold text-marigold">NKtech</span>
+        {' · '}
+        <Link
+          to="/for-owners"
+          className="underline hover:text-marigold font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-marigold rounded"
+        >
+          Apne restaurant ke liye aisi website banwao
+        </Link>
       </p>
     </footer>
   );
